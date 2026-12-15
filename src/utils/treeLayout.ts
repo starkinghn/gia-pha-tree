@@ -1,7 +1,7 @@
 import { Member } from '../types/genealogy';
 import { computeEldestSonIds, getPersonSymbols } from './genealogyRules';
 
-export const CARD_WIDTH = 204;
+export const CARD_WIDTH = 320;
 // Family card height is computed per card (see familyCardHeight): the header bar,
 // the husband block (name up to 2 lines + life line) and one row per wife must all
 // fit inside the frame. A fixed 104px clipped 2-wife cards on mobile — the husband
