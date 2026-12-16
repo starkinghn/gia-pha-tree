@@ -43,19 +43,18 @@ export const DEFAULT_COUPLET_RIGHT = 'Nhân Tâm Con Cháu Bồi Đắp Mãi V�
 // Ảnh nền trống chữ (017): app tự viết cuộn thư + câu đối đúng vị trí cuộn thư và cột câu đối.
 export function drawPosterTitle(ctx: Ctx, members: Member[], text?: PosterTextSettings) {
   if (text?.khungCoSanChu) return;
-  const root = [...members].sort((a, b) => a.doi - b.doi)[0];
-  const surname = (text?.ten_ho?.trim() || (root?.ho_ten ?? '').trim().split(/\s+/)[0] || '').toUpperCase();
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#7f1d1d';
+  void members;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#7f1d1d';
   // Chữ chỉ trong phần giấy trơn giữa hai trục cuộn thư (POSTER_TITLE_ZONE,
   // x 1110-1310, y 125-195mm): Barlow Semi Condensed hẹp nên cỡ ~22mm vẫn
   // vừa bề rộng tối đa 190mm; họ dài thì tự co thêm, hai dòng cùng cỡ.
   const titleFont = (s: number) => { ctx.font = `600 ${s}px "Barlow Semi Condensed", "Be Vietnam Pro", sans-serif`; };
   const fitTitle = (t: string) => { let s = 28; titleFont(s); while (s > 10 && ctx.measureText(t).width > POSTER_TITLE_ZONE.maxTextW) { s -= 1; titleFont(s); } return s; };
-  const line2 = surname ? `HỌ ${surname}` : '';
-  const titleSize = Math.min(fitTitle('GIA PHẢ DÒNG TỘC'), line2 ? fitTitle(line2) : 28);
+  const line2 = 'TRẦN TRỌNG';
+  const titleSize = Math.min(fitTitle('GIA PHẢ HỌ'), fitTitle(line2));
   titleFont(titleSize);
   const titleCx = (POSTER_TITLE_ZONE.x0 + POSTER_TITLE_ZONE.x1) / 2; // tâm ô giấy, lệch tâm khổ 10mm
-  ctx.fillText('GIA PHẢ DÒNG TỘC', titleCx, POSTER_TITLE_ZONE.line1Y);
+  ctx.fillText('GIA PHẢ HỌ', titleCx, POSTER_TITLE_ZONE.line1Y);
   if (line2) ctx.fillText(line2, titleCx, POSTER_TITLE_ZONE.line2Y);
   // Câu đối dọc đỏ 2 bên: mỗi từ một dòng trong cột câu đối của khung.
   ctx.fillStyle = '#b91c1c';

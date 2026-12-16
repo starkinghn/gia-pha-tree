@@ -690,7 +690,7 @@ export const OrgChartCanvas: React.FC<OrgChartCanvasProps> = ({
       <div className="absolute top-0 left-0 right-0 z-[5] flex justify-center pointer-events-none px-1 sm:pt-1">
         <img
           src="/images/ui-title-banner.png"
-          alt="Gia phả dòng tộc"
+          alt="Gia Phả Họ Trần Trọng"
           className="w-full sm:w-auto sm:h-16 h-auto object-contain"
           draggable={false}
         />
@@ -1263,7 +1263,7 @@ const OrgMemberCard: React.FC<OrgMemberCardProps> = React.memo(
           >
             <img
               src="/images/ui-title-banner.png"
-              alt="Gia phả dòng tộc"
+              alt="Gia Phả Họ Trần Trọng"
               className="w-full h-full object-contain bg-[#f7ead0]"
               draggable={false}
             />
@@ -1482,6 +1482,7 @@ const OrgMemberCard: React.FC<OrgMemberCardProps> = React.memo(
                         wife.ho_ten,
                         CARD_WIDTH -
                           24 -
+                        20 -
                           (avatarUrls?.get(wife.id) ? AVATAR_WIFE_PX + 6 : 0) -
                           (wife.trang_thai === 'da_mat' && wife.ngay_gio_am ? 58 : 0) -
                           (wife.xac_nhan === 'da_xac_nhan' ? XAC_NHAN_BADGE_PX : 0),

@@ -560,7 +560,7 @@ function drawFamilyCard(
       ctx.fillStyle = '#451a03';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('GIA PHẢ DÒNG TỘC', x + w / 2, y + stripH / 2);
+      ctx.fillText('GIA PHẢ HỌ TRẦN TRỌNG', x + w / 2, y + stripH / 2);
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
     }
@@ -860,7 +860,7 @@ export async function renderPrintCanvas(
     ctx.fillStyle = COLORS.titleRed;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('GIA PHẢ DÒNG TỘC', totalW / 2, cy + 20);
+    ctx.fillText('GIA PHẢ HỌ TRẦN TRỌNG', totalW / 2, cy + 20);
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
     cy += 44;
@@ -985,7 +985,7 @@ export async function renderPrintCanvas(
     cy + margin + treeH + 16,
   );
   ctx.fillText(
-    'Gia phả dòng tộc',
+    'Gia Phả Họ Trần Trọng',
     totalW / 2,
     cy + margin + treeH + 38,
   );
