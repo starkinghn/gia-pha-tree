@@ -437,8 +437,14 @@ export function useGenealogyStore() {
   }, []);
 
   // Supabase Initial Fetch + Real-time Subscriptions
+  // Chỉ tải dữ liệu sau khi đã đăng nhập (Admin/Thành viên): chưa đăng nhập
+  // (anon) bị RLS chặn đọc, nếu tải ngay lúc mở trang sẽ nhận lỗi/rỗng rồi
+  // rơi về dữ liệu mẫu đóng gói, và đăng nhập xong không tải lại nên thành
+  // viên trên máy mới chỉ thấy họ Mẫu. role đổi guest -> member/admin sẽ
+  // chạy lại effect này để tải đúng dữ liệu thật.
   useEffect(() => {
     if (!isSupabaseConfigured || !supabase) return;
+    if (role === 'guest') return;
 
     let cancelled = false;
     let upgradeChannel: ReturnType<typeof supabase.channel> | null = null;
@@ -637,7 +643,7 @@ export function useGenealogyStore() {
       sb.removeChannel(channel);
       if (upgradeChannel) sb.removeChannel(upgradeChannel);
     };
-  }, [bundledMembers, showToast]);
+  }, [bundledMembers, showToast, role]);
 
   const pushUndo = useCallback((label: string, snapshot: Member[]) => {
     setUndoStack((prev) => [
